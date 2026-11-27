@@ -1,9 +1,9 @@
 import { defineConfig, loadEnv } from 'vite'
-import { data } from './src/data'
-import { resolveData } from './src/env'
-import { asset, displayText, esc, renderPage } from './src/render'
-import { inlineEntry } from './plugins/inline-entry'
-import { trimFontFaces } from './plugins/trim-font-faces'
+import { data } from './src/data.ts'
+import { resolveData } from './src/env.ts'
+import { asset, displayText, esc, renderPage } from './src/render.ts'
+import { inlineEntry } from './plugins/inline-entry.ts'
+import { trimFontFaces } from './plugins/trim-font-faces.ts'
 
 // base: './' 让打包产物使用相对路径，放到任意静态托管的子目录都能直接打开
 export default defineConfig(({ mode }) => {

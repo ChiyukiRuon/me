@@ -4,11 +4,13 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
+        "prepare": "node scripts/install-hooks.mjs",
         "dev": "vite",
+        "prebuild": "npm run format:check",
         "build": "tsc --noEmit && vite build",
         "preview": "vite preview",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check . --log-level debug"
     },
     "dependencies": {
         "@fontsource/zcool-kuaile": "^5.3.0"

@@ -60,3 +60,5 @@ npm run format:check  # 检查格式，不修改文件
 ```
 
 格式化排除依赖目录 `node_modules/`、构建产物 `dist/` 和浏览器临时文件 `.playwright-mcp/`。图片等二进制资源不参与格式化。
+
+`npm install` 或 `npm ci` 会在本地仓库启用提交钩子。提交前检查 Git 暂存区的完整快照，构建前检查当前工作区。检查失败时流程会停止。运行 `npm run format` 修正格式后，重新暂存需要提交的修改。

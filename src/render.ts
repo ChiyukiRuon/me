@@ -1,6 +1,6 @@
-import type { Contact, KuolieData, OshiLevel } from './types'
-import { lace } from './lace'
-import { PLATFORMS } from './platforms'
+import type { Contact, KuolieData, OshiLevel } from './types.ts'
+import { lace } from './lace.ts'
+import { PLATFORMS } from './platforms.ts'
 
 export function esc(s: string): string {
     return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)

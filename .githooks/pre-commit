@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+root=$(pwd)
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git -c core.autocrlf=false checkout-index --all --prefix="$snapshot/"
+cd "$snapshot"
+printf '%s\n' '正在检查 Git 暂存区快照的格式…'
+node "$root/node_modules/prettier/bin/prettier.cjs" --check . --log-level debug

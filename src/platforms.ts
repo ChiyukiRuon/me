@@ -1,4 +1,4 @@
-import type { ContactApp } from './types'
+import type { ContactApp } from './types.ts'
 
 interface Platform {
     name: string

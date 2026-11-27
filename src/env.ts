@@ -1,5 +1,5 @@
-import { PLATFORMS } from './platforms'
-import type { Contact, ContactApp, KuolieData } from './types'
+import { PLATFORMS } from './platforms.ts'
+import type { Contact, ContactApp, KuolieData } from './types.ts'
 
 const APPS = Object.keys(PLATFORMS) as ContactApp[]
 
