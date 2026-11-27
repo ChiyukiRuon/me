@@ -353,7 +353,7 @@ button {
     border-radius: 10px;
     background: color-mix(in srgb, var(--accent-soft) 60%, var(--paper));
     color: var(--hush);
-    font-size: 12.5px;
+    font-size: 13.5px;
 }
 
 .legend__item {
@@ -363,38 +363,58 @@ button {
 }
 
 .legend__item .icon,
-.oshi--sub .icon {
+.oshi-name .icon {
     color: var(--accent);
 }
 
 .legend__item--like .icon,
-.oshi--like .icon {
+.oshi-rank--like .icon {
     color: var(--hush);
 }
 
-.oshi {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 12px 3px 10px;
-    border-radius: 999px;
-    font-size: 13.5px;
+.oshi-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     line-height: 1.6;
 }
 
-.oshi--main {
-    background: var(--accent);
-    color: #fff;
+.oshi-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    overflow-wrap: anywhere;
+}
+
+.oshi-row dt {
+    min-width: min(5.4em, 100%);
+    max-width: 100%;
+    color: var(--hush);
     font-weight: 600;
 }
 
-.oshi--sub {
-    background: var(--accent-soft);
+.oshi-row dd {
+    flex: 1 1 9em;
+    min-width: 0;
 }
 
-.oshi--like {
-    padding: 2px 11px 2px 9px;
-    border: 1.5px solid var(--line);
+.oshi-rank + .oshi-rank {
+    margin-inline-start: 0.6em;
+}
+
+.oshi-name {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.oshi-name .icon {
+    margin-inline-end: 0.2em;
+    vertical-align: -0.12em;
+}
+
+.oshi-rank--main {
+    font-weight: 600;
 }
 
 .bullets {

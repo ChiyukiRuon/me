@@ -68,6 +68,15 @@ export const data: KuolieData = {
         },
         {
             series: 'Charlotte',
+        {
+            series: '虚拟歌姬',
+            members: [
+                { name: '初音未来', level: 'main' },
+                { name: '重音 Teto', level: 'main' },
+                { name: '镜音铃', level: 'sub' },
+                { name: '洛天依', level: 'like' },
+            ],
+        },
             members: [{ name: '友利奈绪', level: 'main' }],
         },
         {
@@ -94,6 +103,33 @@ export const data: KuolieData = {
         },
     ],
 
+        {
+            series: '三色绘恋',
+            members: [
+                { name: '墨小菊', level: 'main' },
+            ]
+        },
+        {
+            series: '巧克甜恋',
+            members: [
+                { name: '雪村千绘莉', level: 'main' },
+                { name: '百濑辉夜', level: 'like' },
+            ]
+        },
+        {
+            series: '常轨脱离',
+            members: [
+                { name: '龙闲天梨', level: 'main' },
+                { name: '锦明日海', level: 'sub' },
+                { name: '和泉妃爱', level: 'sub' },
+            ]
+        },
+        {
+            series: '逐光柠檬协奏曲',
+            members: [
+                { name: '隐杏珠', level: 'main' },
+            ]
+        }
     ng: ['键政', '高浓度内娱', '引战拉踩', '女拳'],
 
     notes: ['一般都活跃在 QQ 群，二三次不分号。其它的平台可能不怎么发东西。'],

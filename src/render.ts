@@ -119,21 +119,24 @@ const OSHI: Record<OshiLevel, { label: string; mark: string }> = {
 function oshi(d: KuolieData): string {
     const groups = d.oshi.filter((g) => g.members.length)
     if (!groups.length) return ''
+    const levels = Object.entries(OSHI)
     const legend = `<ul class="legend" aria-hidden="true">${list(
-        Object.entries(OSHI),
+        levels,
         ([key, o]) =>
             `<li class="legend__item legend__item--${key}">${o.mark}${o.label}</li>`,
     )}</ul>`
-    const body = list(groups, (g) =>
-        group(
-            g.series,
-            `<ul class="chips">${list(
-                g.members,
-                (m) =>
-                    `<li class="oshi oshi--${m.level}">${OSHI[m.level].mark}${esc(m.name)}<span class="sr">（${OSHI[m.level].label}）</span></li>`,
-            )}</ul>`,
-        ),
-    )
+    const body = `<dl class="oshi-list">${list(groups, (g) => {
+        const ranks = list(levels, ([level, { mark, label }]) => {
+            const members = g.members.filter((m) => m.level === level)
+            if (!members.length) return ''
+            const names = list(members, (m, i) => {
+                const separator = i < members.length - 1 ? '、' : ''
+                return `<span class="oshi-name">${i === 0 ? mark : ''}${esc(m.name)}${separator}</span><wbr>`
+            })
+            return `<span class="oshi-rank oshi-rank--${level}"><span class="sr">${label}：</span>${names}</span>`
+        })
+        return `<div class="oshi-row"><dt>${esc(g.series)}</dt><dd>${ranks}</dd></div>`
+    })}</dl>`
     return card('oshi', TITLE.oshi, ['˚.♡ ⊹ ┈┈ ·', '· ┈┈ ⊹ ♡.˚'], legend + body)
 }
 
